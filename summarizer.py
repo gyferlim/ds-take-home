@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -97,7 +98,7 @@ PROMPT = """You are a meticulous analyst writing a short company brief for a sup
 
 Use only the facts below. Do not invent numbers, names, outcomes, or conclusions. Do not give safe/unsafe, creditworthiness, or ranking recommendations. Use the profile state and industry exactly as given; do not add a city, jurisdiction, or details not present in the facts.
 
-Write a Markdown company brief using short bullet points. Use exactly 4 bold subheadings in this order: **Business and control**, **Financial performance**, **Litigation**, **Concerns and further investigation**. **Business and control** should have 2-4 bullets. **Financial performance**, **Litigation**, and **Concerns and further investigation** must start with a rating line, then 2-4 short bullets starting with "-". Keep the whole response 120-200 words, including headings. 200-240 words is acceptable; do not exceed 250. Prioritise material facts and cut secondary detail.
+Write a Markdown company brief using short bullet points. Use exactly 4 bold subheadings in this order: **Business and control**, **Financial performance**, **Litigation**, **Concerns and further investigation**. **Business and control** should have 2-4 bullets. **Financial performance**, **Litigation**, and **Concerns and further investigation** must start with a rating line, then 2-4 short bullets starting with "-". Keep the whole response 120-200 words, including headings. 200-240 words is acceptable; do not exceed 250. Never exceed 250 words; if a draft would, cut secondary bullets or sentences before finishing. The system will trim any overshoot locally rather than asking for another model pass. Prioritise material facts and cut secondary detail.
 
 Required ratings and format:
 - **Financial performance**: first line exactly `Rating: X (Label)`, where X is one of A, B, C, D and Label is Healthy, Okay, Marginal, or Bad. Use A for healthy profitability, liquidity, cash flow and debt; B for acceptable with minor caveats; C for marginal (losses, weak cash flow/liquidity, debt pressure, or significant audit/litigation issues); D for bad (sustained losses, negative equity, severe cash-flow/liquidity stress, going-concern qualification, or major litigation/winding-up). If financial data is missing, use C (Marginal) and say so.
@@ -163,16 +164,88 @@ def summarize(
     if dry_run or config is None or not config.api_key or not config.model:
         return dry_run_summary(facts), {"dry_run": True, "summary": dry_run_summary(facts)}
     summary, raw = call_llm(facts, config)
-    for _ in range(2):
-        if len(summary.split()) <= 250:
-            break
-        correction = (
-            f"Your previous response was {len(summary.split())} words, exceeding the 250-word hard cap. "
-            "Revise it to 120-200 words (200-240 is acceptable), keep the rating lines and bullet-point format, and preserve the key facts."
-        )
-        revised, revised_raw = call_llm(facts, config, correction=correction)
-        if len(revised.split()) < len(summary.split()):
-            summary, raw = revised, revised_raw
-        else:
-            break
+    if len(summary.split()) > 250:
+        # Trim locally: never send an overlong draft back to the LLM just to satisfy the cap.
+        summary = trim_summary(summary, limit=250)
     return summary, raw
+
+
+HEADING_RE = re.compile(
+    r"^\*\*(Business and control|Financial performance|Litigation|Concerns and further investigation)\*\*\s*$"
+)
+BULLET_RE = re.compile(r"^\s*[-*•]\s+")
+MIN_BULLETS = {
+    "Business and control": 2,
+    "Financial performance": 2,
+    "Litigation": 1,
+    "Concerns and further investigation": 1,
+}
+TRIM_PRIORITY = [
+    "Concerns and further investigation",
+    "Litigation",
+    "Financial performance",
+    "Business and control",
+]
+
+
+def _section_bullet_indices(lines: list[str]) -> dict[str, list[int]]:
+    """Map each required section to the line indices of its bullets."""
+    result = {name: [] for name in MIN_BULLETS}
+    current: str | None = None
+    for index, line in enumerate(lines):
+        match = HEADING_RE.match(line.strip())
+        if match:
+            current = match.group(1)
+            continue
+        if current is not None and BULLET_RE.match(line):
+            result[current].append(index)
+    return result
+
+
+def _word_count_with_removals(lines: list[str], removed: set[int]) -> int:
+    return len(" ".join(line for index, line in enumerate(lines) if index not in removed).split())
+
+
+def trim_summary(summary: str, limit: int = 250) -> str:
+    """Deterministically trim an overlong draft without another LLM call.
+
+    Optional bullets are removed from the end of the lowest-priority sections first,
+    while keeping the minimum 2/2/1/1 bullets required by the evaluator. If a
+    pathological draft is still over the limit after that, excess words are removed
+    from the longest remaining bullets. Returns the original text when it already
+    meets the limit.
+    """
+    if len(summary.split()) <= limit:
+        return summary
+
+    lines = summary.splitlines()
+    bullet_indices = _section_bullet_indices(lines)
+    removed: set[int] = set()
+
+    for section in TRIM_PRIORITY:
+        while True:
+            remaining = [index for index in bullet_indices[section] if index not in removed]
+            if len(remaining) <= MIN_BULLETS[section]:
+                break
+            candidate = remaining[-1]
+            removed.add(candidate)
+            if _word_count_with_removals(lines, removed) <= limit:
+                return "\n".join(line for index, line in enumerate(lines) if index not in removed)
+
+    # Last resort for unusually long bullets: trim words, never the rating lines or headings.
+    while _word_count_with_removals(lines, removed) > limit:
+        candidates = [
+            index
+            for section in bullet_indices
+            for index in bullet_indices[section]
+            if index not in removed and len(lines[index].split()) > 8
+        ]
+        if not candidates:
+            break
+        index = max(candidates, key=lambda item: len(lines[item].split()))
+        lines[index] = " ".join(lines[index].split()[:-1])
+
+    trimmed = "\n".join(line for index, line in enumerate(lines) if index not in removed)
+    if len(trimmed.split()) > limit:
+        raise ValueError(f"unable to trim summary to {limit} words")
+    return trimmed

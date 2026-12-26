@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -14,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_summaries import _format_issues, audit  # noqa: E402
 from output_naming import next_output_path, resolve_auto_output  # noqa: E402
+from summarizer import LLMConfig, summarize, trim_summary  # noqa: E402
 from validator import validate_summaries  # noqa: E402
 
 
@@ -34,6 +36,25 @@ def _summary(business: int = 3, financial: int = 3, litigation: int = 1, concern
         "Rating: insignificant\n"
         f"{bullets(concerns)}\n"
     )
+
+
+def _bullet_count(text: str, heading: str) -> int:
+    import re
+
+    match = re.search(
+        rf"\*\*{re.escape(heading)}\*\*(.*?)(?=\n\*\*|\Z)",
+        text,
+        re.S | re.I,
+    )
+    body = match.group(1) if match else ""
+    return len(re.findall(r"^\s*[-*•]\s+", body, re.M))
+
+
+def _overlong_summary() -> str:
+    summary = _summary(business=4, financial=4, litigation=3, concerns=4)
+    long_bullet = "- " + " ".join(f"detail{index}" for index in range(200))
+    marker = "**Concerns and further investigation**\nRating: insignificant\n- item 1"
+    return summary.replace(marker, f"**Concerns and further investigation**\nRating: insignificant\n{long_bullet}\n- item 1")
 
 
 class OutputNamingTests(unittest.TestCase):
@@ -88,6 +109,56 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(report["missing"], [])
         self.assertEqual(report["extra"], [])
         self.assertEqual(report["hard_failures"], [])
+
+
+class OverlongSummaryTests(unittest.TestCase):
+    def test_trim_summary_removes_optional_bullets(self) -> None:
+        summary = _overlong_summary()
+        self.assertGreater(len(summary.split()), 250)
+
+        trimmed = trim_summary(summary)
+
+        self.assertLessEqual(len(trimmed.split()), 250)
+        self.assertIn("Rating: B (Okay)", trimmed)
+        self.assertIn("Rating: None", trimmed)
+        self.assertIn("Rating: insignificant", trimmed)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Business and control"), 2)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Financial performance"), 2)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Litigation"), 1)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Concerns and further investigation"), 1)
+
+    def test_overlong_draft_is_trimmed_without_second_llm_call(self) -> None:
+        calls: list[str | None] = []
+
+        def fake_llm(facts: dict, config: LLMConfig, correction: str | None = None) -> tuple[str, dict]:
+            calls.append(correction)
+            if correction is None:
+                return _overlong_summary(), {"choices": []}
+            return _summary(), {"choices": []}
+
+        with mock.patch("summarizer.call_llm", side_effect=fake_llm):
+            summary, _ = summarize(
+                {},
+                LLMConfig(api_key="test", base_url="http://localhost:1/v1", model="test"),
+            )
+
+        self.assertEqual(len(calls), 1)
+        self.assertIsNone(calls[0])
+        self.assertLessEqual(len(summary.split()), 250)
+
+    def test_trim_summary_falls_back_to_word_trimming(self) -> None:
+        summary = _summary(business=2, financial=2, litigation=1, concerns=1)
+        long_bullet = "- " + " ".join(f"detail{index}" for index in range(120))
+        summary = summary.replace("- item 1", long_bullet)
+        self.assertGreater(len(summary.split()), 250)
+
+        trimmed = trim_summary(summary)
+
+        self.assertLessEqual(len(trimmed.split()), 250)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Business and control"), 2)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Financial performance"), 2)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Litigation"), 1)
+        self.assertGreaterEqual(_bullet_count(trimmed, "Concerns and further investigation"), 1)
 
 
 if __name__ == "__main__":

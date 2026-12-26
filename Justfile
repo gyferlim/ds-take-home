@@ -8,7 +8,7 @@ setup:
 
 # Start the viewer at http://localhost:${APP_PORT:-8000}, and wait until it's up.
 up:
-    docker compose up -d --wait
+    docker compose up -d --build --wait
     @echo "Viewer: http://localhost:${APP_PORT:-8000}"
 
 # Stop the viewer.
