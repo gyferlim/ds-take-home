@@ -148,8 +148,10 @@ async function init() {
   $("companies").querySelectorAll("li").forEach((li) => li.onclick = () => selectCompany(li.dataset.reg));
   $("filter").oninput = (e) => $("companies").querySelectorAll("li").forEach((li) => li.hidden = !li.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
   const vs = await (await fetch("/api/summaries")).json();
-  $("versionA").innerHTML = vs.map((v) => `<option>${esc(v)}</option>`).join("") || `<option value="">none yet</option>`;
-  $("versionB").innerHTML = `<option value="">nothing</option>` + vs.map((v) => `<option>${esc(v)}</option>`).join("");
+  const latest = vs.length ? vs[vs.length - 1] : "";
+  const previous = vs.length > 1 ? vs[vs.length - 2] : "";
+  $("versionA").innerHTML = vs.map((v) => `<option ${v === latest ? "selected" : ""}>${esc(v)}</option>`).join("") || `<option value="">none yet</option>`;
+  $("versionB").innerHTML = `<option value="">nothing</option>` + vs.map((v) => `<option ${v === previous ? "selected" : ""}>${esc(v)}</option>`).join("");
   $("versionA").onchange = $("versionB").onchange = renderSummaries;
   if (list.length) selectCompany(list[0].registrationNumber);
 }

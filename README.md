@@ -137,7 +137,8 @@ files and never calls a model. Its code is in [`app/`](app/), and you can change
 ├── data/companies.jsonl   # the records for 50 synthetic companies, one per line
 ├── summaries/             # your system's summaries, one file per version
 ├── app/                   # the viewer: a small FastAPI backend and one HTML page
-├── docker-compose.yml     # runs the viewer, reloading when app/ changes
+├── Dockerfile             # builds the viewer with uv
+├── docker-compose.yml     # builds/runs the viewer, reloading when app/ changes
 └── Justfile               # setup, up, down, lint
 ```
 
