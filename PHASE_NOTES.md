@@ -13,7 +13,7 @@
 | 3. Build the data pipeline | Complete | Modular loader/validator/financial/company analysis, summarizer, evaluator, main orchestration |
 | 4. Integrate the LLM | Complete | Real model, configurable endpoints/fallback, retries, raw responses, 20-company output |
 | 5. Evaluate and improve | Partial — accepted scope | Automated validation/repair on 20/20; **no three experiments**; no manual 10-company review or measured accuracy/coverage/hallucination/risk/consistency/readability (accepted 2026-12-26) |
-| 6. Generate all summaries | Complete | 50/50 in `summaries/2612262.jsonl` (indices 0–49); 20-company sample `2612261.jsonl` retained |
+| 6. Generate all summaries | Complete | 50/50 in `summaries/2612263.jsonl` (indices 0–49); `2612262.jsonl` is the first full run; 20-company sample `2612261.jsonl` retained |
 
 Per your 2026-12-26 correction, phase 5 does **not** use three experiments. The current approach—structured facts plus validation/repair—is kept as the single evaluation/improvement path. You accepted this as the final phase-5 scope; it is partial against the original action plan because the manual 10-company review and the accuracy/coverage/hallucination/risk/consistency/readability measurements were not done.
 
@@ -97,7 +97,7 @@ Per your 2026-12-26 correction, phase 5 does **not** use three experiments. The 
 - **Environment:** Option B — lightweight local venv/direct viewer; Docker/`just` deferred.
 - **Changes:** 2–6 approved (summary validator, extended lint/test scope, all-years audit opinions, `company-financial-insight` skill, 120–180 words as a target).
 - **Pilot:** first 10 companies in dataset order to check runtime; output should be a pilot version, not the final `v1`.
-- **Notes:** `PHASE1_NOTES.md` is kept in the repo as a working note.
+- **Notes:** `PHASE_NOTES.md` is kept in the repo as a working note.
 
 ## 6. Phase 1 execution record (2026-12-26)
 
@@ -113,7 +113,7 @@ Per your 2026-12-26 correction, phase 5 does **not** use three experiments. The 
 - Restart command from a normal shell: `.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`
 
 **Artifacts**
-- `PHASE1_NOTES.md` (kept in repo, as requested).
+- `PHASE_NOTES.md` (kept in repo, as requested).
 - `.venv/`, `.deps/`, `viewer.log` (working artifacts; `.deps/` and `viewer.log` added to `.gitignore`).
 
 **Gaps / next**
@@ -209,8 +209,9 @@ A real first-10 pilot needs an LLM provider, model, and API key. Then measure pe
 ## 15. Clean final output, concise limit, and phase 6 (2026-12-26)
 
 - The 20-company run (`summaries/2612261.jsonl`) was at 18/20 at last check. The development artifacts were moved out of `summaries/`: `runs/pilot10_bullets.jsonl` and `runs/rated20.jsonl`. `summaries/` initially contained only the clean 20-company file; later full/second-pass versions `2612262.jsonl` and `2612263.jsonl` were added.
-- The user asked to ignore the 120–180 action-plan limitation and keep summaries short, concise, relevant and essential. The current rule is 120–200 words target, 200–240 acceptable, 250 hard cap. The prompt and evaluator were updated; summaries over 250 are regenerated.
-- **Final result:** `summaries/2612261.jsonl` is 20/20 unique, 203–250 words, no row over 250, and all rows have rating lines. Six over-long summaries were regenerated under the 250 cap; `SYN-000640` was regenerated twice (first 251, then 214 after a two-correction loop was added to `summarizer.py`). `summaries/tmp2612261.jsonl` was removed; `summaries/` contains only the final version. `scripts/check_summaries.py`, `prepare_summaries.py`, `merge_summaries.py`, and `raw_warning_counts.py` document coverage, ordering, merging, and raw warning counts. Final raw warnings: 31 across 13 rows, all amount/percentage “not found in source facts”; 7 rows warning-free. These are mostly derived figures missing from the evaluator’s narrow `factMoneyValues` list; some still need fact-extraction review.
-- Phase 6: the full 50-company run completed into `summaries/2612262.jsonl` (50/50, indices 0–49). A second full pass into `2612263.jsonl` was started for reprocessing QA; it reached 7/50 when the primary endpoint came back with no text model loaded. The watcher is retrying and will resume automatically; until then `2612262.jsonl` is the complete final 50.
+- The user asked to ignore the 120–180 action-plan limitation and keep summaries short, concise, relevant and essential. The current rule is 120–200 words target, 200–240 acceptable, 250 hard cap. The prompt and evaluator were updated; over-250 drafts are now trimmed deterministically, not regenerated with another LLM call.
+- **Final result:** `summaries/2612261.jsonl` is 20/20 unique, 203–250 words, no row over 250, and all rows have rating lines. Six over-long summaries were regenerated under the 250 cap at the time; `SYN-000640` was regenerated twice (first 251, then 214 after a two-correction loop was added to `summarizer.py`). `summaries/tmp2612261.jsonl` was removed; `summaries/` contains only the final version. `scripts/check_summaries.py`, `prepare_summaries.py`, `merge_summaries.py`, and `raw_warning_counts.py` document coverage, ordering, merging, and raw warning counts. Final raw warnings: 31 across 13 rows, all amount/percentage “not found in source facts”; 7 rows warning-free. These are mostly derived figures missing from the evaluator’s narrow `factMoneyValues` list; some still need fact-extraction review.
+- Phase 6: the full 50-company run completed into `summaries/2612262.jsonl` (50/50, indices 0–49). The second full pass into `2612263.jsonl` completed 50/50 with 50 raw records: 175–249 words, 63 soft warnings across 28 rows, and zero hard failures. `2612263.jsonl` is the final reprocessed file; `2612262.jsonl` remains the first full run for comparison.
+- Over-250 handling (2026-12-26): the old path sent an overlong draft back to the LLM for a correction pass (up to two extra calls). `summarize()` now calls the model once and trims the draft locally with `trim_summary()`, keeping the minimum 2/2/1/1 bullets and guaranteeing the 250-word cap. The prompt also tells the model to cut secondary detail before finishing. Tests cover both bullet removal and the word-trimming fallback.
 
 
