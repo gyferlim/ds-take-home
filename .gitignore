@@ -1,8 +1,12 @@
 .venv/
+.deps/
+viewer.log
+runs/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 .pyrefly/
 .env
+.env.test
 .DS_Store
