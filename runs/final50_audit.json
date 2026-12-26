@@ -1,0 +1,513 @@
+{
+  "file": "summaries/2612262.jsonl",
+  "expected": 50,
+  "found": 50,
+  "duplicates": false,
+  "missing": [],
+  "extra": [],
+  "input_errors": [],
+  "word_min": 176,
+  "word_max": 250,
+  "rows_with_warnings": 29,
+  "rows_with_hard_failures": 0,
+  "hard_failures": [],
+  "warning_count": 66,
+  "error_count": 0,
+  "rows": [
+    {
+      "registrationNumber": "SYN-000029",
+      "companyName": "Unity Global Trading Sdn. Bhd.",
+      "word_count": 225,
+      "errors": [],
+      "warnings": [
+        "amount RM 239,509 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000067",
+      "companyName": "Jaya Prima Travel Sdn. Bhd.",
+      "word_count": 217,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000148",
+      "companyName": "Indah Prima Medical Sdn. Bhd.",
+      "word_count": 228,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000165",
+      "companyName": "Teguh Kirana Freight Sdn. Bhd.",
+      "word_count": 209,
+      "errors": [],
+      "warnings": [
+        "amount RM 169,800, not found in source facts",
+        "percentage 1.7% not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000217",
+      "companyName": "Teguh Bestari Learning Sdn. Bhd.",
+      "word_count": 216,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000267",
+      "companyName": "Global Everbright Store Sdn. Bhd.",
+      "word_count": 227,
+      "errors": [],
+      "warnings": [
+        "amount RM 189,074 not found in source facts",
+        "amount RM 4,134,500 not found in source facts",
+        "amount RM 177,000 not found in source facts",
+        "amount RM 2,263,800 not found in source facts",
+        "amount RM 395,800, not found in source facts",
+        "amount RM 177,000 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000282",
+      "companyName": "Delima Pacific Academy Sdn. Bhd.",
+      "word_count": 236,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000286",
+      "companyName": "Cahaya Seri Catering Sdn. Bhd.",
+      "word_count": 240,
+      "errors": [],
+      "warnings": [
+        "amount RM 892,500 not found in source facts",
+        "amount RM 564,100, not found in source facts",
+        "amount RM 231,100 not found in source facts",
+        "percentage 1.1% not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000302",
+      "companyName": "Global Pacific Perunding Sdn. Bhd.",
+      "word_count": 197,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000333",
+      "companyName": "Gemilang Harmoni Enterprise Sdn. Bhd.",
+      "word_count": 176,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000381",
+      "companyName": "Cahaya Harmoni Hotel Sdn. Bhd.",
+      "word_count": 246,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000397",
+      "companyName": "Pacific Pacific Education Sdn. Bhd.",
+      "word_count": 231,
+      "errors": [],
+      "warnings": [
+        "amount RM 9,542,500 not found in source facts",
+        "amount RM 1,558,400 not found in source facts",
+        "amount RM 7,427,000, not found in source facts",
+        "amount RM 721,100, not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000451",
+      "companyName": "Mutiara Delima Bakery Sdn. Bhd.",
+      "word_count": 250,
+      "errors": [],
+      "warnings": [
+        "amount RM 106,900 not found in source facts",
+        "amount RM 626,700 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000476",
+      "companyName": "Kirana Everbright Packaging Sdn. Bhd.",
+      "word_count": 249,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000510",
+      "companyName": "Seri Jaya Store Sdn. Bhd.",
+      "word_count": 238,
+      "errors": [],
+      "warnings": [
+        "amount RM 50,142 not found in source facts",
+        "percentage 3.1% not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000511",
+      "companyName": "Sinar Everbright Trading Sdn. Bhd.",
+      "word_count": 236,
+      "errors": [],
+      "warnings": [
+        "amount RM 34,197 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000545",
+      "companyName": "Cahaya Golden Systems Sdn. Bhd.",
+      "word_count": 247,
+      "errors": [],
+      "warnings": [
+        "amount RM 6,823,500 not found in source facts",
+        "amount RM 1,165,200 not found in source facts",
+        "amount RM 690,500 not found in source facts",
+        "amount RM 3,840,700 not found in source facts",
+        "amount RM 6,823,500 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000546",
+      "companyName": "Gemilang Mega Systems Sdn. Bhd.",
+      "word_count": 216,
+      "errors": [],
+      "warnings": [
+        "amount RM 7,423,250 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000640",
+      "companyName": "Teguh Bestari Medical Sdn. Bhd.",
+      "word_count": 214,
+      "errors": [],
+      "warnings": [
+        "amount RM 5,235,200 not found in source facts",
+        "amount RM 2,578,400 not found in source facts",
+        "amount RM 2,512,900, not found in source facts",
+        "amount RM 1,269,100, not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000657",
+      "companyName": "Mega Mutiara Catering Sdn. Bhd.",
+      "word_count": 215,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000674",
+      "companyName": "Indah Bestari Hotel Sdn. Bhd.",
+      "word_count": 231,
+      "errors": [],
+      "warnings": [
+        "amount RM 1,363,700, not found in source facts",
+        "amount RM 704,300, not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000677",
+      "companyName": "Mega Murni Klinik Sdn. Bhd.",
+      "word_count": 243,
+      "errors": [],
+      "warnings": [
+        "amount RM 1,116,900 not found in source facts",
+        "amount RM 442,000 not found in source facts",
+        "amount RM 298,400 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000783",
+      "companyName": "Seri Everbright Klinik Sdn. Bhd.",
+      "word_count": 212,
+      "errors": [],
+      "warnings": [
+        "amount RM 1,506,869 not found in source facts",
+        "amount RM 107,700 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000785",
+      "companyName": "Sejahtera Cahaya Technologies Sdn. Bhd.",
+      "word_count": 217,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000802",
+      "companyName": "Sinar Gemilang Associates Sdn. Bhd.",
+      "word_count": 245,
+      "errors": [],
+      "warnings": [
+        "percentage 5.7% not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-000923",
+      "companyName": "Everbright Mega Kopi Sdn. Bhd.",
+      "word_count": 250,
+      "errors": [],
+      "warnings": [
+        "amount RM 880,478 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001070",
+      "companyName": "Jaya Mega Consulting Sdn. Bhd.",
+      "word_count": 246,
+      "errors": [],
+      "warnings": [
+        "amount RM 122,900, not found in source facts",
+        "amount RM 85,400, not found in source facts",
+        "amount RM 208,300 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001085",
+      "companyName": "Global Murni Plastik Sdn. Bhd.",
+      "word_count": 203,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001102",
+      "companyName": "Seri Maju Digital Sdn. Bhd.",
+      "word_count": 230,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001158",
+      "companyName": "Bestari Kirana Ladang Sdn. Bhd.",
+      "word_count": 224,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001199",
+      "companyName": "Harmoni Murni Catering Sdn. Bhd.",
+      "word_count": 250,
+      "errors": [],
+      "warnings": [
+        "amount RM 335,066 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001203",
+      "companyName": "Pacific Seri Freight Sdn. Bhd.",
+      "word_count": 201,
+      "errors": [],
+      "warnings": [
+        "amount RM 22,500 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001212",
+      "companyName": "Sinar Sinar Pelancongan Sdn. Bhd.",
+      "word_count": 231,
+      "errors": [],
+      "warnings": [
+        "amount RM 32,224 not found in source facts",
+        "amount RM 313,100, not found in source facts",
+        "amount RM 11,027,300 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001253",
+      "companyName": "Everbright Teguh Hotel Sdn. Bhd.",
+      "word_count": 228,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001294",
+      "companyName": "Maju Jaya Management Sdn. Bhd.",
+      "word_count": 219,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001298",
+      "companyName": "Mutiara Delima Agro Sdn. Bhd.",
+      "word_count": 217,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001355",
+      "companyName": "Teguh Cahaya Medical Sdn. Bhd.",
+      "word_count": 191,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001389",
+      "companyName": "Everbright Prima Homestay Sdn. Bhd.",
+      "word_count": 235,
+      "errors": [],
+      "warnings": [
+        "amount RM 731,700 not found in source facts",
+        "amount RM 1,234,500, not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001455",
+      "companyName": "Sejahtera Kirana Engineering Sdn. Bhd.",
+      "word_count": 230,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001457",
+      "companyName": "Maju Murni Consulting Sdn. Bhd.",
+      "word_count": 198,
+      "errors": [],
+      "warnings": [
+        "amount RM 871,885 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001472",
+      "companyName": "Everbright Murni Plastik Sdn. Bhd.",
+      "word_count": 227,
+      "errors": [],
+      "warnings": [
+        "percentage 5.9% not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001529",
+      "companyName": "Jaya Unity Precision Sdn. Bhd.",
+      "word_count": 211,
+      "errors": [],
+      "warnings": [
+        "amount RM 333,264 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001560",
+      "companyName": "Prima Global Builders Sdn. Bhd.",
+      "word_count": 202,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001569",
+      "companyName": "Unity Maju Makanan Sdn. Bhd.",
+      "word_count": 242,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001618",
+      "companyName": "Sejahtera Kirana Resort Sdn. Bhd.",
+      "word_count": 205,
+      "errors": [],
+      "warnings": [],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001645",
+      "companyName": "Unity Cahaya Bina Sdn. Bhd.",
+      "word_count": 211,
+      "errors": [],
+      "warnings": [
+        "percentage 0.7% not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001829",
+      "companyName": "Murni Bestari Tech Sdn. Bhd.",
+      "word_count": 184,
+      "errors": [],
+      "warnings": [
+        "amount RM 126,600 not found in source facts",
+        "amount RM 161,700 not found in source facts",
+        "amount RM 288,300 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001894",
+      "companyName": "Kirana Mutiara Farm Sdn. Bhd.",
+      "word_count": 239,
+      "errors": [],
+      "warnings": [
+        "amount RM 588,900 not found in source facts",
+        "amount RM 288,900 not found in source facts",
+        "amount RM 24,400 not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001969",
+      "companyName": "Mutiara Seri Runcit Sdn. Bhd.",
+      "word_count": 241,
+      "errors": [],
+      "warnings": [
+        "amount RM 55,200, not found in source facts"
+      ],
+      "hard_failures": []
+    },
+    {
+      "registrationNumber": "SYN-001970",
+      "companyName": "Teguh Sinar Food Sdn. Bhd.",
+      "word_count": 211,
+      "errors": [],
+      "warnings": [
+        "amount RM 1,436,300 not found in source facts",
+        "amount RM 403,000 not found in source facts",
+        "amount RM 400,900 not found in source facts",
+        "amount RM 362,300 not found in source facts"
+      ],
+      "hard_failures": []
+    }
+  ]
+}
