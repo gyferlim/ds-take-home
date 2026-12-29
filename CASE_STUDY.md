@@ -38,8 +38,6 @@ The system:
 - **Dataset exploration:** Gemini reviewed the dataset to determine the data structure layout.
 - **Action plan:** ChatGPT received the database structure in JSON and laid out the action plan.
 - **Remaining tasks:** A self-hosted OpenAI-compatible LLM server performed the remaining tasks.
-- **Final model:** `unsloth/Muse-Glimmer-1.5-30B-GGUF`. All 50 `runs/raw/2612263/*.json` records use `backend: "primary"` and that model ID.
-- **Fallbacks:** Primary/fallback switching was tested with mock backends, but the final 50/50 run used only the primary model above.
 
 ### Summary format
 
